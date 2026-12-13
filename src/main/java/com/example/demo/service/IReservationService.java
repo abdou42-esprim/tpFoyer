@@ -1,5 +1,6 @@
 package com.example.demo.service;
 
+import com.example.demo.dto.ReservationResponseDto;
 import com.example.demo.entities.Reservation;
 import java.util.Date;
 import java.util.List;
@@ -16,4 +17,6 @@ public interface IReservationService {
     Reservation ajouterReservation(long idBloc, long cinEtudiant);
     Reservation annulerReservation(long cinEtudiant);
     List<Reservation> getReservationParAnneeUniversitaireEtNomUniversite(Date anneeUniversite, String nomUniversite);
+    List<ReservationResponseDto> retrieveAllReservationsDto();
+    List<ReservationResponseDto> getReservationsByEtudiantCin(Long cinEtudiant);
 }

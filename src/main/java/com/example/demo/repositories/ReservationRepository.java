@@ -28,4 +28,7 @@ public interface ReservationRepository extends JpaRepository<Reservation, String
             @Param("anneeUniv") Date anneeUniversite,
             @Param("nomUniv") String nomUniversite
     );
+
+    @Query("SELECT r FROM Reservation r JOIN r.etudiants e WHERE e.cin = :cin")
+    List<Reservation> findByEtudiantCin(@Param("cin") Long cin);
 }

@@ -1,6 +1,8 @@
 package com.example.demo.service;
 
+import com.example.demo.dto.ReservationResponseDto;
 import com.example.demo.entities.*;
+import com.example.demo.mapper.ReservationMapper;
 import com.example.demo.repositories.*;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -17,6 +19,7 @@ public class ReservationServiceImpl implements IReservationService {
     BlocRepository blocRepository;
     EtudiantRepository etudiantRepository;
     ChambreRepository chambreRepository;
+    ReservationMapper reservationMapper;
 
     @Override
     public List<Reservation> retrieveAllReservations() {
@@ -42,7 +45,6 @@ public class ReservationServiceImpl implements IReservationService {
     public Reservation modifyReservation(Reservation r) {
         return reservationRepository.save(r);
     }
-
 
     @Override
     @Transactional
@@ -108,7 +110,6 @@ public class ReservationServiceImpl implements IReservationService {
         return reservation;
     }
 
-
     @Override
     @Transactional
     public Reservation annulerReservation(long cinEtudiant) {
@@ -135,9 +136,34 @@ public class ReservationServiceImpl implements IReservationService {
         return reservationRepository.save(reservation);
     }
 
-
     @Override
     public List<Reservation> getReservationParAnneeUniversitaireEtNomUniversite(Date anneeUniversite, String nomUniversite) {
         return reservationRepository.findReservationsByAnneeUniversitaireEtNomUniversite(anneeUniversite, nomUniversite);
+    }
+
+    @Override
+    public List<ReservationResponseDto> retrieveAllReservationsDto() {
+        List<Reservation> reservations = reservationRepository.findAll();
+        List<ReservationResponseDto> dtos = new ArrayList<>();
+
+        for (Reservation res : reservations) {
+            Chambre ch = chambreRepository.findByReservationId(res.getIdReservation());
+            dtos.add(reservationMapper.toResponseDto(res, ch));
+        }
+
+        return dtos;
+    }
+
+    @Override
+    public List<ReservationResponseDto> getReservationsByEtudiantCin(Long cinEtudiant) {
+        List<Reservation> reservations = reservationRepository.findByEtudiantCin(cinEtudiant);
+        List<ReservationResponseDto> dtos = new ArrayList<>();
+
+        for (Reservation res : reservations) {
+            Chambre ch = chambreRepository.findByReservationId(res.getIdReservation());
+            dtos.add(reservationMapper.toResponseDto(res, ch));
+        }
+
+        return dtos;
     }
 }

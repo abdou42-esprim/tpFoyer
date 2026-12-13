@@ -1,5 +1,6 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.ReservationResponseDto;
 import com.example.demo.entities.Reservation;
 import com.example.demo.service.IReservationService;
 import lombok.AllArgsConstructor;
@@ -16,11 +17,25 @@ public class ReservationRestController {
 
     IReservationService reservationService;
 
-    // CRUD endpoints
+    // ==========================================
+    // DTO Endpoints (Workshop Scénario 2)
+    // ==========================================
+
+    // GET http://localhost:8081/tpfoyer/reservation/retrieve-all-reservations
     @GetMapping("/retrieve-all-reservations")
-    public List<Reservation> getReservations() {
-        return reservationService.retrieveAllReservations();
+    public List<ReservationResponseDto> retrieveAllReservations() {
+        return reservationService.retrieveAllReservationsDto();
     }
+
+    // GET http://localhost:8081/tpfoyer/reservation/reservations/etudiant/{cinEtudiant}
+    @GetMapping("/reservations/etudiant/{cinEtudiant}")
+    public List<ReservationResponseDto> getReservationsByEtudiantCin(@PathVariable("cinEtudiant") Long cinEtudiant) {
+        return reservationService.getReservationsByEtudiantCin(cinEtudiant);
+    }
+
+    // ==========================================
+    // Advanced & Other CRUD Endpoints
+    // ==========================================
 
     @GetMapping("/retrieve-reservation/{reservation-id}")
     public Reservation retrieveReservation(@PathVariable("reservation-id") String resId) {
@@ -43,7 +58,6 @@ public class ReservationRestController {
     }
 
     // 1st Service Endpoint
-    // POST http://localhost:8081/tpfoyer/reservation/ajouter-reservation/1/12345678
     @PostMapping("/ajouter-reservation/{id-bloc}/{cin-etudiant}")
     public Reservation ajouterReservation(
             @PathVariable("id-bloc") long idBloc,
@@ -52,14 +66,12 @@ public class ReservationRestController {
     }
 
     // 2nd Service Endpoint
-    // PUT http://localhost:8081/tpfoyer/reservation/annuler-reservation/12345678
     @PutMapping("/annuler-reservation/{cin-etudiant}")
     public Reservation annulerReservation(@PathVariable("cin-etudiant") long cinEtudiant) {
         return reservationService.annulerReservation(cinEtudiant);
     }
 
     // 3rd Service Endpoint
-    // GET http://localhost:8081/tpfoyer/reservation/get-by-annee-et-universite?anneeUniversite=2024-01-01&nomUniversite=ESPRIT
     @GetMapping("/get-by-annee-et-universite")
     public List<Reservation> getReservationParAnneeUniversitaireEtNomUniversite(
             @RequestParam("anneeUniversite") @DateTimeFormat(pattern = "yyyy-MM-dd") Date anneeUniversite,
