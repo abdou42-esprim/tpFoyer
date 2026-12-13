@@ -1,6 +1,7 @@
 package com.example.demo.controller;
 
 import com.example.demo.entities.Chambre;
+import com.example.demo.entities.TypeChambre;
 import com.example.demo.service.IChambreService;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -41,5 +42,14 @@ public class ChambreRestController {
     @PutMapping("/modify-chambre")
     public Chambre modifyChambre(@RequestBody Chambre c) {
         return chambreService.modifyChambre(c);
+    }
+
+    // 4th Service Endpoint
+    // GET http://localhost:8081/tpfoyer/chambre/non-reservees?nomUniversite=ESPRIT&type=SIMPLE
+    @GetMapping("/non-reservees")
+    public List<Chambre> getChambresNonReservees(
+            @RequestParam("nomUniversite") String nomUniversite,
+            @RequestParam("type") TypeChambre type) {
+        return chambreService.getChambresNonReserveParNomUniversiteEtTypeChambre(nomUniversite, type);
     }
 }

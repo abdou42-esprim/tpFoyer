@@ -10,4 +10,5 @@ import java.util.List;
 @Repository
 public interface EtudiantRepository extends JpaRepository<Etudiant, Long> {
     List<Etudiant> findByDateNaissanceBetween(Date startDate, Date endDate);
+    Etudiant findByCin(Long cin);
 }

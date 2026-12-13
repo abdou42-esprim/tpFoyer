@@ -1,6 +1,7 @@
 package com.example.demo.service;
 
 import com.example.demo.entities.Chambre;
+import com.example.demo.entities.TypeChambre;
 import com.example.demo.repositories.ChambreRepository;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -35,5 +36,10 @@ public class ChambreServiceImpl implements IChambreService {
     @Override
     public Chambre modifyChambre(Chambre chambre) {
         return chambreRepository.save(chambre);
+    }
+
+    @Override
+    public List<Chambre> getChambresNonReserveParNomUniversiteEtTypeChambre(String nomUniversite, TypeChambre type) {
+        return chambreRepository.findChambresNonReserveesParNomUniversiteEtType(nomUniversite, type);
     }
 }
